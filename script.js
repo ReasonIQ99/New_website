@@ -3,9 +3,7 @@ import {
   collection,
   doc,
   getDoc,
-  getDocs,
-  query,
-  orderBy
+  getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Set Footer Year
@@ -70,8 +68,7 @@ async function loadVideos() {
   const container = document.getElementById("videos-container");
   if (!container) return;
   try {
-    const q = query(collection(db, "videos"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
+    const snap = await getDocs(collection(db, "videos"));
     if (snap.empty) {
       container.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>No videos added yet.</p></div>`;
       return;
@@ -99,7 +96,7 @@ async function loadVideos() {
     });
   } catch (err) {
     console.error("Videos load error:", err);
-    container.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>Unable to load videos.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>Error: ${err.message}</p></div>`;
   }
 }
 
@@ -108,8 +105,7 @@ async function loadJobs() {
   const container = document.getElementById("jobs-container");
   if (!container) return;
   try {
-    const q = query(collection(db, "jobs"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
+    const snap = await getDocs(collection(db, "jobs"));
     if (snap.empty) {
       container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>No job notifications yet.</p></div>`;
       return;
@@ -132,7 +128,7 @@ async function loadJobs() {
     });
   } catch (err) {
     console.error("Jobs load error:", err);
-    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>Unable to load job notifications.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>Error: ${err.message}</p></div>`;
   }
 }
 
@@ -141,8 +137,7 @@ async function loadPdfs() {
   const container = document.getElementById("pdfs-container");
   if (!container) return;
   try {
-    const q = query(collection(db, "pdfs"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
+    const snap = await getDocs(collection(db, "pdfs"));
     if (snap.empty) {
       container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-pdf"></i><p>No study material PDFs yet.</p></div>`;
       return;
@@ -167,7 +162,7 @@ async function loadPdfs() {
     });
   } catch (err) {
     console.error("PDFs load error:", err);
-    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-pdf"></i><p>Unable to load PDFs.</p></div>`;
+    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-pdf"></i><p>Error: ${err.message}</p></div>`;
   }
 }
 
@@ -175,4 +170,4 @@ async function loadPdfs() {
 loadNotification();
 loadVideos();
 loadJobs();
-loadPdfs();loadPdfs();
+loadPdfs();
