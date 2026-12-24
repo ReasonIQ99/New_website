@@ -1,185 +1,178 @@
-// GitHub me is file ka naam rakhein: script.js
 import { db } from "./firebase-config.js";
-import { collection, getDocs, doc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Footer Year
+// Set Footer Year
 const yearEl = document.getElementById("current-year");
-if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Mobile Hamburger Menu
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("nav-menu");
+if (hamburger && navMenu) {
+  hamburger.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
+    hamburger.classList.toggle("active");
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+  });
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+      hamburger.classList.remove("active");
+      hamburger.setAttribute("aria-expanded", "false");
+    });
+  });
 }
 
-// Mobile Hamburger Menu Toggle
-const hamburgerBtn = document.getElementById("hamburger-btn");
-const hamburgerIcon = document.getElementById("hamburger-icon");
-const mobileMenu = document.getElementById("mobile-menu");
-
-if (hamburgerBtn && mobileMenu) {
-    hamburgerBtn.addEventListener("click", () => {
-        const isOpen = mobileMenu.classList.toggle("open");
-        if (hamburgerIcon) {
-            hamburgerIcon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
-        }
-    });
-
-    document.querySelectorAll(".mobile-link").forEach((link) => {
-        link.addEventListener("click", () => {
-            mobileMenu.classList.remove("open");
-            if (hamburgerIcon) {
-                hamburgerIcon.className = "fa-solid fa-bars";
-            }
-        });
-    });
+// Close Notification Bar
+const closeNotif = document.getElementById("close-notification");
+const notifBar = document.getElementById("live-notification-bar");
+if (closeNotif && notifBar) {
+  closeNotif.addEventListener("click", () => {
+    notifBar.classList.add("hidden");
+  });
 }
 
-// Helper: YouTube URL se Embed URL banana
+// Helper: Extract YouTube Embed URL
 function getYouTubeEmbedUrl(url) {
-    try {
-        if (!url) return "";
-        let videoId = "";
-        if (url.includes("youtu.be/")) {
-            videoId = url.split("youtu.be/")[1].split(/[?&]/)[0];
-        } else if (url.includes("watch?v=")) {
-            videoId = url.split("watch?v=")[1].split(/[?&]/)[0];
-        } else if (url.includes("/embed/")) {
-            return url;
-        }
-        return videoId ? `https://www.youtube.com/embed/${videoId}` : "";
-    } catch {
-        return "";
-    }
+  if (!url) return "";
+  const match = url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : "";
 }
 
-// 1. Live Notification Load karein (collection: notification, doc: live)
+// 1. Load Live Notification
 async function loadNotification() {
-    const bar = document.getElementById("live-notification-bar");
-    const textEl = document.getElementById("live-notification-text");
-    if (!bar || !textEl) return;
-
-    try {
-        const snap = await getDoc(doc(db, "notification", "live"));
-        if (snap.exists()) {
-            const data = snap.data();
-            if (data.active && data.text) {
-                textEl.textContent = data.text;
-                bar.classList.remove("hidden");
-            }
-        }
-    } catch (error) {
-        console.error("Notification load error:", error);
+  const notifText = document.getElementById("live-notification-text");
+  if (!notifBar || !notifText) return;
+  try {
+    const snap = await getDoc(doc(db, "notification", "live"));
+    if (snap.exists() && snap.data().active && snap.data().text) {
+      notifText.textContent = snap.data().text;
+      notifBar.classList.remove("hidden");
+    } else {
+      notifBar.classList.add("hidden");
     }
+  } catch (err) {
+    console.error("Notification load error:", err);
+  }
 }
 
-// 2. Latest Videos Load karein (collection: videos)
+// 2. Load Videos
 async function loadVideos() {
-    const grid = document.getElementById("videos-grid");
-    if (!grid) return;
-
-    try {
-        const q = query(collection(db, "videos"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-
-        if (snap.empty) {
-            grid.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>Abhi koi video add nahi kiya gaya hai.</p></div>`;
-            return;
-        }
-
-        grid.innerHTML = "";
-        snap.forEach((docSnap) => {
-            const video = docSnap.data();
-            const embedUrl = getYouTubeEmbedUrl(video.url);
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `
-                ${embedUrl ? `<iframe class="video-frame" src="${embedUrl}" title="${video.title || 'Video'}" allowfullscreen loading="lazy"></iframe>` : ""}
-                <div class="card-body">
-                    <h3 class="card-title">${video.title || "ReasonIQ99 Video"}</h3>
-                    <a href="${video.url || "#"}" target="_blank" rel="noopener noreferrer" class="card-action">
-                        <i class="fa-brands fa-youtube"></i> YouTube pe dekhein
-                    </a>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
-    } catch (error) {
-        console.error("Videos load error:", error);
-        grid.innerHTML = `<div class="empty-state"><p>Videos load karne me dikkat aayi. Firebase config check karein.</p></div>`;
+  const container = document.getElementById("videos-container");
+  if (!container) return;
+  try {
+    const q = query(collection(db, "videos"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      container.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>No videos added yet.</p></div>`;
+      return;
     }
+    container.innerHTML = "";
+    snap.forEach((docSnap) => {
+      const v = docSnap.data();
+      const embedUrl = getYouTubeEmbedUrl(v.url);
+      const card = document.createElement("div");
+      card.className = "media-card";
+      card.innerHTML = `
+        <div class="video-thumb-wrap">
+          ${embedUrl ? `<iframe src="${embedUrl}" title="${v.title || "Video"}" allowfullscreen loading="lazy"></iframe>` : ""}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${v.title || "Untitled Video"}</h3>
+          <div class="card-footer">
+            <a href="${v.url || "#"}" target="_blank" rel="noopener" class="btn btn-outline-gold btn-sm">
+              <i class="fa-brands fa-youtube"></i> Watch on YouTube
+            </a>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error("Videos load error:", err);
+    container.innerHTML = `<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>Unable to load videos.</p></div>`;
+  }
 }
 
-// 3. Job Notifications Load karein (collection: jobs)
+// 3. Load Job Notifications
 async function loadJobs() {
-    const list = document.getElementById("jobs-list");
-    if (!list) return;
-
-    try {
-        const q = query(collection(db, "jobs"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-
-        if (snap.empty) {
-            list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>Abhi koi job notification nahi hai.</p></div>`;
-            return;
-        }
-
-        list.innerHTML = "";
-        snap.forEach((docSnap) => {
-            const job = docSnap.data();
-            const item = document.createElement("div");
-            item.className = "job-item";
-            item.innerHTML = `
-                <div>
-                    <h3 class="job-title">${job.title || "Job Update"}</h3>
-                    <p class="job-date"><i class="fa-regular fa-calendar"></i> Last Date: ${job.lastDate || "N/A"}</p>
-                </div>
-                <a href="${job.applyLink || "#"}" target="_blank" rel="noopener noreferrer" class="card-action">
-                    Apply Now <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            `;
-            list.appendChild(item);
-        });
-    } catch (error) {
-        console.error("Jobs load error:", error);
-        list.innerHTML = `<div class="empty-state"><p>Job updates load karne me dikkat aayi. Firebase config check karein.</p></div>`;
+  const container = document.getElementById("jobs-container");
+  if (!container) return;
+  try {
+    const q = query(collection(db, "jobs"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>No job notifications yet.</p></div>`;
+      return;
     }
+    container.innerHTML = "";
+    snap.forEach((docSnap) => {
+      const j = docSnap.data();
+      const card = document.createElement("div");
+      card.className = "job-card";
+      card.innerHTML = `
+        <div class="job-info">
+          <h3>${j.title || "Untitled Job"}</h3>
+          ${j.lastDate ? `<p class="job-date"><i class="fa-regular fa-calendar"></i> Last Date: ${j.lastDate}</p>` : ""}
+        </div>
+        <a href="${j.applyLink || "#"}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">
+          Apply Now <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error("Jobs load error:", err);
+    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-briefcase"></i><p>Unable to load job notifications.</p></div>`;
+  }
 }
 
-// 4. Study Material PDFs Load karein (collection: pdfs)
+// 4. Load Study Material PDFs
 async function loadPdfs() {
-    const grid = document.getElementById("pdfs-grid");
-    if (!grid) return;
-
-    try {
-        const q = query(collection(db, "pdfs"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-
-        if (snap.empty) {
-            grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-pdf"></i><p>Abhi koi study material PDF add nahi hua hai.</p></div>`;
-            return;
-        }
-
-        grid.innerHTML = "";
-        snap.forEach((docSnap) => {
-            const pdf = docSnap.data();
-            const card = document.createElement("div");
-            card.className = "card";
-            card.innerHTML = `
-                <div class="card-body">
-                    <h3 class="card-title"><i class="fa-solid fa-file-pdf accent-gold"></i> ${pdf.title || "Study Material PDF"}</h3>
-                    <p class="card-meta">Google Drive PDF Notes</p>
-                    <a href="${pdf.driveLink || "#"}" target="_blank" rel="noopener noreferrer" class="card-action">
-                        <i class="fa-solid fa-download"></i> Open / Download PDF
-                    </a>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
-    } catch (error) {
-        console.error("PDFs load error:", error);
-        grid.innerHTML = `<div class="empty-state"><p>PDF notes load karne me dikkat aayi. Firebase config check karein.</p></div>`;
+  const container = document.getElementById("pdfs-container");
+  if (!container) return;
+  try {
+    const q = query(collection(db, "pdfs"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-pdf"></i><p>No study material PDFs yet.</p></div>`;
+      return;
     }
+    container.innerHTML = "";
+    snap.forEach((docSnap) => {
+      const p = docSnap.data();
+      const card = document.createElement("div");
+      card.className = "media-card";
+      card.innerHTML = `
+        <div class="card-body">
+          <div class="pdf-icon-box"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3 class="card-title">${p.title || "Untitled PDF"}</h3>
+          <div class="card-footer">
+            <a href="${p.driveLink || "#"}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">
+              <i class="fa-solid fa-download"></i> Open / Download
+            </a>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error("PDFs load error:", err);
+    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-file-pdf"></i><p>Unable to load PDFs.</p></div>`;
+  }
 }
 
-// Page load hone par data fetch karein
+// Initialize all dynamic sections
 loadNotification();
 loadVideos();
 loadJobs();
-loadPdfs();
+loadPdfs();loadPdfs();
