@@ -1,21 +1,16 @@
-// GitHub me is file ka naam rakhein: firebase-config.js
-// Firebase Console > Project Settings > Your Apps > Web App se apna config copy karke niche paste karein.
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// YAHAN APNA FIREBASE CONFIG PASTE KAREIN
 const firebaseConfig = {
-    apiKey: "PASTE_YOUR_API_KEY_HERE",
-    authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
-    projectId: "PASTE_YOUR_PROJECT_ID_HERE",
-    storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
-    messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID_HERE",
-    appId: "PASTE_YOUR_APP_ID_HERE"
+  apiKey: "AIzaSyDLY9ToRkGRs7XdZJ8PwY1i2MwZsp7ZmPE",
+  authDomain: "reasoniq99-3411b.firebaseapp.com",
+  projectId: "reasoniq99-3411b",
+  storageBucket: "reasoniq99-3411b.firebasestorage.app",
+  messagingSenderId: "395126211554",
+  appId: "1:395126211554:web:8ec3259a4cebb61f8aafbb"
 };
 
-// Firebase Initialize
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
