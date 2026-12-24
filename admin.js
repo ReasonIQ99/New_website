@@ -57,7 +57,7 @@ loginForm.addEventListener("submit", async (e) => {
         setStatus("login-status", "Login successful!");
     } catch (error) {
         console.error(error);
-        setStatus("login-status", "Invalid email ya password.", true);
+        setStatus("login-status", error.code + ": " + error.message, true);
     }
 });
 
