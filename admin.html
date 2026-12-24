@@ -1,0 +1,152 @@
+<!-- GitHub me is file ka naam rakhein: admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | REASONIQ99</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+    <!-- Login Section -->
+    <div id="login-section" class="login-wrapper">
+        <div class="login-card">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div class="logo-text" style="font-size: 26px;">REASON<span class="accent-blue">IQ</span><span class="accent-gold">99</span></div>
+                <p style="color: #94a3b8; font-size: 14px; margin-top: 4px;">Admin Login</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="admin-email">Email</label>
+                    <input type="email" id="admin-email" class="form-control" placeholder="admin@reasoniq99.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-gold-primary btn-full">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </button>
+                <p id="login-status" class="status-msg"></p>
+            </form>
+            <div style="text-align: center; margin-top: 18px;">
+                <a href="index.html" style="color: #94a3b8; font-size: 13px; text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i> Home Page par wapas jayein
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Login ke baad dikhega) -->
+    <div id="dashboard-section" class="hidden">
+        <header class="admin-header">
+            <div class="admin-header-inner">
+                <div class="logo-text">REASON<span class="accent-blue">IQ</span><span class="accent-gold">99</span> <span style="font-size: 13px; color: #94a3b8; font-weight: 600;">Admin Panel</span></div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="index.html" class="btn-outline-gold" style="padding: 8px 14px; font-size: 13px;">View Site</a>
+                    <button id="logout-btn" class="btn-danger"><i class="fa-solid fa-power-off"></i> Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="admin-grid">
+                <!-- 1. Live Notification Control -->
+                <div class="panel-card">
+                    <h3><i class="fa-solid fa-bullhorn"></i> Live Notification</h3>
+                    <form id="notification-form">
+                        <div class="toggle-row">
+                            <input type="checkbox" id="notif-active" style="width: 18px; height: 18px;">
+                            <label for="notif-active">Live Notification ON / OFF</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="notif-text">Notification Text</label>
+                            <input type="text" id="notif-text" class="form-control" placeholder="e.g. SSC CGL New Batch Starting Soon!">
+                        </div>
+                        <button type="submit" class="btn-gold-primary btn-full">Publish Notification</button>
+                        <p id="notif-status" class="status-msg"></p>
+                    </form>
+                </div>
+
+                <!-- 2. Add Video -->
+                <div class="panel-card">
+                    <h3><i class="fa-brands fa-youtube"></i> Add Video</h3>
+                    <form id="video-form">
+                        <div class="form-group">
+                            <label for="video-title">Video Title</label>
+                            <input type="text" id="video-title" class="form-control" placeholder="e.g. Coding Decoding Full Class" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="video-url">YouTube Link</label>
+                            <input type="url" id="video-url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." required>
+                        </div>
+                        <button type="submit" class="btn-gold-primary btn-full">Publish Video</button>
+                        <p id="video-status" class="status-msg"></p>
+                    </form>
+                </div>
+
+                <!-- 3. Add Job -->
+                <div class="panel-card">
+                    <h3><i class="fa-solid fa-briefcase"></i> Add Job Notification</h3>
+                    <form id="job-form">
+                        <div class="form-group">
+                            <label for="job-title">Job Title</label>
+                            <input type="text" id="job-title" class="form-control" placeholder="e.g. SSC CHSL Recruitment" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-date">Last Date</label>
+                            <input type="text" id="job-date" class="form-control" placeholder="e.g. 30 Jan 2027" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-link">Apply Link</label>
+                            <input type="url" id="job-link" class="form-control" placeholder="https://..." required>
+                        </div>
+                        <button type="submit" class="btn-gold-primary btn-full">Publish Job</button>
+                        <p id="job-status" class="status-msg"></p>
+                    </form>
+                </div>
+
+                <!-- 4. Add PDF -->
+                <div class="panel-card">
+                    <h3><i class="fa-solid fa-file-pdf"></i> Add Study Material PDF</h3>
+                    <form id="pdf-form">
+                        <div class="form-group">
+                            <label for="pdf-title">PDF Title</label>
+                            <input type="text" id="pdf-title" class="form-control" placeholder="e.g. Syllogism Notes PDF" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdf-link">Google Drive Link</label>
+                            <input type="url" id="pdf-link" class="form-control" placeholder="https://drive.google.com/..." required>
+                        </div>
+                        <button type="submit" class="btn-gold-primary btn-full">Publish PDF</button>
+                        <p id="pdf-status" class="status-msg"></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Saved Lists with Delete Option -->
+            <div class="admin-grid">
+                <div class="panel-card">
+                    <h3>Added Videos</h3>
+                    <div id="admin-videos-list"></div>
+                </div>
+                <div class="panel-card">
+                    <h3>Added Jobs</h3>
+                    <div id="admin-jobs-list"></div>
+                </div>
+                <div class="panel-card">
+                    <h3>Added PDFs</h3>
+                    <div id="admin-pdfs-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

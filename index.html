@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REASONIQ99 — Learn Smart. Practice Fast. Succeed in Every Exam.</title>
+  <meta name="description" content="REASONIQ99 coaching platform for SSC, Banking, Railway, Group 2, DSC, and PhD Entrance exam preparation. Latest videos, job updates, and study material PDFs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Live Notification Bar (Firebase se dynamically control hoga) -->
+  <div id="live-notification-bar" class="notification-bar hidden" role="status" aria-live="polite">
+    <div class="container notification-inner">
+      <span class="live-badge"><span class="pulse-dot"></span> LIVE</span>
+      <p id="live-notification-text" class="notification-text"></p>
+      <button id="close-notification" class="notification-close" aria-label="Close notification">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header / Navigation (Physics Wallah inspired clean navbar) -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="REASONIQ99 Home">
+        <span class="logo-mark">RQ</span>
+        <span class="logo-text">REASON<span class="gold-text">IQ99</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#courses" class="nav-link">Courses</a></li>
+          <li><a href="#study-material" class="nav-link">Study Material</a></li>
+          <li><a href="#latest-videos" class="nav-link">Latest Videos</a></li>
+          <li><a href="#job-updates" class="nav-link">Job Updates</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+        <a href="#join-now" class="btn btn-gold nav-cta">JOIN NOW</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Exam Strip -->
+    <section class="exam-strip" aria-label="Supported Exams">
+      <div class="container exam-strip-inner">
+        <span class="exam-chip"><i class="fa-solid fa-circle-check"></i> SSC</span>
+        <span class="exam-chip"><i class="fa-solid fa-circle-check"></i> Banking</span>
+        <span class="exam-chip"><i class="fa-solid fa-circle-check"></i> Railway</span>
+        <span class="exam-chip"><i class="fa-solid fa-circle-check"></i> Group 2</span>
+        <span class="exam-chip"><i class="fa-solid fa-circle-check"></i> DSC</span>
+        <span class="exam-chip"><i class="fa-solid fa-circle-check"></i> PhD Entrance</span>
+      </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="courses">
+      <div class="hero-glow hero-glow-left"></div>
+      <div class="hero-glow hero-glow-right"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-graduation-cap"></i> Premium Competitive Exam Coaching
+        </div>
+        <h1 class="hero-title">REASON<span class="gold-gradient-text">IQ99</span></h1>
+        <p class="hero-tagline">Learn Smart. Practice Fast. Succeed in Every Exam.</p>
+        <div class="hero-actions">
+          <a href="#latest-videos" class="btn btn-gold btn-lg">
+            <i class="fa-solid fa-play"></i> Watch Latest Videos
+          </a>
+          <a href="#study-material" class="btn btn-outline-gold btn-lg">
+            <i class="fa-solid fa-file-pdf"></i> Study Material PDFs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Videos Section (Firebase 'videos' collection) -->
+    <section class="content-section" id="latest-videos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Video Classes</span>
+            <h2 class="section-title">Latest <span class="gold-text">Videos</span></h2>
+          </div>
+        </div>
+        <div id="videos-container" class="card-grid">
+          <div class="empty-state">
+            <i class="fa-brands fa-youtube"></i>
+            <p>Loading latest videos...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Job Notifications Section (Firebase 'jobs' collection) -->
+    <section class="content-section alt-bg" id="job-updates">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Recruitment Alerts</span>
+            <h2 class="section-title">Job <span class="gold-text">Notifications</span></h2>
+          </div>
+        </div>
+        <div id="jobs-container" class="jobs-list">
+          <div class="empty-state">
+            <i class="fa-solid fa-briefcase"></i>
+            <p>Loading job notifications...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Material PDF Section (Firebase 'pdfs' collection) -->
+    <section class="content-section" id="study-material">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Downloadable Notes</span>
+            <h2 class="section-title">Study Material <span class="gold-text">PDFs</span></h2>
+          </div>
+        </div>
+        <div id="pdfs-container" class="card-grid">
+          <div class="empty-state">
+            <i class="fa-solid fa-file-pdf"></i>
+            <p>Loading study material PDFs...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Join Section -->
+    <section class="content-section alt-bg" id="about">
+      <div class="container about-box" id="join-now">
+        <div class="about-text">
+          <span class="section-eyebrow">About Us</span>
+          <h2 class="section-title">Prepare With <span class="gold-text">REASONIQ99</span></h2>
+          <p>
+            REASONIQ99 provides focused video classes, timely recruitment job notifications, and downloadable study material PDFs for SSC, Banking, Railway, Group 2, DSC, and PhD Entrance aspirants.
+          </p>
+        </div>
+        <div class="about-action">
+          <a href="#latest-videos" class="btn btn-gold btn-lg">Start Learning</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">RQ</span>
+        <span class="logo-text">REASON<span class="gold-text">IQ99</span></span>
+        <p class="footer-tagline">Learn Smart. Practice Fast. Succeed in Every Exam.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#courses">Courses</a>
+        <a href="#study-material">Study Material</a>
+        <a href="#latest-videos">Latest Videos</a>
+        <a href="#job-updates">Job Updates</a>
+        <a href="admin.html" class="admin-link"><i class="fa-solid fa-lock"></i> Admin Login</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="current-year"></span> REASONIQ99. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
